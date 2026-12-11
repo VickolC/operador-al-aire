@@ -175,9 +175,9 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .tcard:hover{border-color:var(--mute)}
 .tcard.sel{border-color:var(--yel);box-shadow:0 0 0 3px #ffcf3355}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-/* estudio y conectores */
+/* estudio y conectores + AIR 1 */
 .studio{
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);padding:18px;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);gap:clamp(18px,3.5vw,52px);padding:18px;
   background:radial-gradient(circle at 50% 15%, #37414d 0%, #171b20 75%), var(--steel);
   border:1px solid #454f5a;border-radius:16px;color:#eef0f2;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 14px 32px rgba(0,0,0,.45);
@@ -197,31 +197,58 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .dev.done{border-color:#4cc38a}
 .dev b{display:block;font-size:15px}.dev small{color:#aab3bd;font-size:13px;line-height:1.2;display:block}
 .dev svg{flex:none}
-.console{
-  background:linear-gradient(180deg, #353d47 0%, #21262d 100%);
-  border:1px solid #56616d;border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.15), inset 0 0 18px rgba(0,0,0,.55);
+.air1-panel{
+  background:linear-gradient(180deg, #242930 0%, #15181c 22%, #111418 100%);
+  border:1px solid #3c4550;border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 22px rgba(0,0,0,.72), 0 10px 24px rgba(0,0,0,.45);
 }
-.console h3{font-size:18px;color:#eef0f2;text-align:center}
+.air1-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:linear-gradient(180deg, #1b2026 0%, #0d1013 100%);border:1px solid #303740}
+.air1-brand{font:700 13px "Barlow Condensed", sans-serif;letter-spacing:.08em;color:#aeb7c2;text-transform:uppercase}
+.air1-meters{display:flex;align-items:center;gap:6px}
+.air1-bar{display:flex;gap:2px;padding:3px 5px;border-radius:4px;background:#090b0d;border:1px solid #262c34}
+.air1-bar i{width:4px;height:9px;border-radius:1px;background:#22272e;display:block}
+.air1-bar i:nth-child(-n+4){background:#38b764;opacity:.75}
+.air1-bar i:nth-child(5),.air1-bar i:nth-child(6){background:#ffcf33;opacity:.75}
+.air1-bar i:nth-child(n+7){background:#e3342f;opacity:.75}
+.live .air1-bar i{animation:vu .45s ease-in-out infinite alternate}
+.live .air1-bar i:nth-child(2n){animation-duration:.34s}
+.air1-pilot{font:700 10px "Barlow Condensed", sans-serif;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#261010;color:#7c3532;border:1px solid #471917}
+.air1-pilot.on{background:var(--red);color:#fff;border-color:#ff948f;box-shadow:0 0 10px rgba(227,52,47,.85)}
+.air1-strip{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:linear-gradient(180deg, #20252c 0%, #14171b 100%);border:1px solid #2d343d;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.air1-strip.mic::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+.air1-strip.line::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:#4f8ff7}
+.air1-strip.out::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:#cfd5dc}
+.air1-fader-slot{position:relative;height:12px;border-radius:6px;background:#0b0d10;border:1px solid #252b33;box-shadow:inset 0 1px 3px rgba(0,0,0,.85);display:flex;align-items:center;padding:0 10px}
+.air1-fader-slot::before{content:"";position:absolute;left:8px;right:8px;height:2px;background:#3a424c}
+.air1-cap{position:relative;z-index:1;width:18px;height:10px;border-radius:2px;margin-left:auto;border:1px solid #0c0e11;box-shadow:0 2px 4px rgba(0,0,0,.65);transition:margin-left .25s ease}
+.air1-strip.mic .air1-cap{background:linear-gradient(180deg, #ff5e57, #b81d18)}
+.air1-strip.line .air1-cap{background:linear-gradient(180deg, #4b525c, #1f242b)}
+.air1-strip.out .air1-cap{background:linear-gradient(180deg, #f3f5f8, #9aa2ac)}
+.air1-strip.is-live .air1-cap{margin-left:38%}
+.air1-onkey{min-width:34px;height:28px;border-radius:5px;border:1px solid #49525d;background:linear-gradient(180deg, #3a2628, #211617);color:#e8b4b8;font:700 11px "Barlow Condensed", sans-serif;letter-spacing:.05em;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.air1-strip.is-live .air1-onkey{background:linear-gradient(180deg, #ff8580, #d93025);color:#fff;border-color:#ffc2bf;box-shadow:0 0 10px rgba(227,52,47,.65)}
+.air1-cue{min-width:34px;height:28px;border-radius:5px;border:1px solid #4d4628;background:linear-gradient(180deg, #35301a, #1c190d);color:#e8d376;font:700 10px "Barlow Condensed", sans-serif;letter-spacing:.04em}
+.air1-cue.on{background:var(--yel);color:#15181c;border-color:#fff2a6;box-shadow:0 0 10px rgba(255,207,51,.65)}
 .jk{
   position:relative;display:flex;align-items:center;gap:10px;
   background:linear-gradient(180deg, #272d35 0%, #161a1e 100%);
-  border:2px solid #3b444e;border-radius:10px;padding:6px 8px;min-height:48px;color:#eef0f2;text-align:left;width:100%;
+  border:2px solid #3b444e;border-radius:10px;padding:6px 8px;min-height:44px;color:#eef0f2;text-align:left;width:100%;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 5px rgba(0,0,0,.4);
 }
 .jk::before{
-  content:"";flex:none;width:14px;height:14px;border-radius:50%;
+  content:"";flex:none;width:13px;height:13px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%, #666, #111);border:2px solid #8c96a2;box-shadow:inset 0 0 3px #000;
 }
 .jk.armed{border-color:var(--yel);box-shadow:0 0 0 2px rgba(255, 207, 51, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1)}
 .jk.used{border-color:#4cc38a;background:linear-gradient(180deg, #21302a 0%, #151e1a 100%)}
 .jk.used::before{border-color:#4cc38a;box-shadow:0 0 6px rgba(76,195,138,.55), inset 0 0 3px #000}
-.jk b{font:700 16px "Barlow Condensed"}.jk small{color:#9ea7b1;font-size:12.5px;margin-left:auto;white-space:nowrap}
-.jrow{display:flex;gap:6px;align-items:stretch}
-.ph{flex:none;min-width:60px;border-radius:8px;border:2px solid #3b444e;background:#1d2227;color:#9ea7b1;font:700 14px "Barlow Condensed";box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 4px rgba(0,0,0,.35)}
+.jk b{font:700 15px "Barlow Condensed"}.jk small{color:#9ea7b1;font-size:12px;margin-left:auto;white-space:nowrap}
+.jrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ph{flex:none;min-width:44px;height:28px;border-radius:6px;border:2px solid #3b444e;background:#1d2227;color:#9ea7b1;font:700 12px "Barlow Condensed";box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 4px rgba(0,0,0,.35)}
 .ph.on{background:var(--red);border-color:#ff8a85;color:#fff;box-shadow:0 0 12px rgba(227,52,47,.65), inset 0 1px 0 rgba(255,255,255,.4)}
-.sect{font:600 13px Barlow;color:#9ea7b1;margin-top:4px}
+.sect{font:600 12px Barlow;color:#9ea7b1;margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
 .conn-svg{border-radius:8px;background:radial-gradient(circle at 30% 25%, #2a3038, #111418);box-shadow:inset 0 1px 2px rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.45)}
+.cable-live{stroke-dasharray:10 8;animation:flow 1.4s linear infinite}
 .picker{position:fixed;inset:auto 0 0 0;background:var(--pan);color:var(--ink);border-top:3px solid var(--yel);padding:16px max(4vw,16px) 22px;z-index:20;box-shadow:0 -10px 30px #0005}
 .picker .cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px;max-width:1240px}
 .cab{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg, var(--pan) 0%, var(--pan2) 100%);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;min-height:56px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
@@ -229,12 +256,14 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .cab small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
 /* parlantes */
 .spk-box{padding:12px;background:radial-gradient(circle at 50% 0%, rgba(255, 207, 51, 0.08), transparent 60%), var(--pan)}
+.spk-box.warn{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb, var(--bad) 30%, transparent)}
 .spk-unit{cursor:pointer;transition:transform 0.2s ease, filter 0.2s ease}
 .spk-unit:hover{transform:scale(1.04);filter:drop-shadow(0 0 6px rgba(255, 207, 51, 0.55))}
 /* protoboard */
 .pb-shell{padding:12px;background:radial-gradient(circle at 30% 10%, rgba(255, 255, 255, 0.14), transparent 60%), var(--pan)}
 .pb-hole-hit{cursor:pointer}
 .pb-hole-hit:hover rect{stroke:var(--yel);stroke-width:1.4}
+.pb-hole-hit.bus-hi rect{stroke:#ffcf33;stroke-width:1.6;filter:brightness(1.35)}
 .pb-part-group{cursor:pointer;transition:filter 0.2s ease}
 .pb-part-group:hover{filter:drop-shadow(0 0 4px rgba(255, 207, 51, 0.75))}
 .vu{display:flex;gap:4px;height:70px;align-items:flex-end}
@@ -248,6 +277,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .tcell button{width:100%;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--pan2);font-weight:600}
 .tcell button.on{background:var(--ink);color:var(--bg)}
 .tl{display:grid;gap:10px}
+.state-tag{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font:700 13px "Barlow Condensed";letter-spacing:.05em;background:var(--pan2);border:1px solid var(--line)}
+.state-tag.on{background:color-mix(in srgb, var(--ok) 20%, var(--pan));border-color:var(--ok);color:var(--ok)}
 /* resultado */
 .res{max-width:640px;margin:10px auto;text-align:center}
 .res .stars{font:700 64px "Barlow Condensed";color:var(--yel);letter-spacing:.1em;text-shadow:0 2px 0 #0003}
@@ -265,7 +296,22 @@ let S={stars:{}};
 try{const t=JSON.parse(localStorage.getItem('operador-al-aire'));if(t&&t.stars)S=t}catch(e){}
 const save=()=>{try{localStorage.setItem('operador-al-aire',JSON.stringify(S))}catch(e){}};
 let AC=null;
-function beep(ok){try{AC=AC||new AudioContext();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+function tone(freq, dur, type='triangle', gainPeak=.06, delay=0){
+  try{
+    AC=AC||new AudioContext();
+    const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(gainPeak,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+  }catch(e){}
+}
+function beep(ok){
+  if(ok){tone(660,.12,'triangle',.07,0);tone(990,.2,'triangle',.07,.09)}
+  else{tone(200,.16,'sawtooth',.05,0);tone(150,.18,'sawtooth',.04,.11)}
+}
+function fxClick(){tone(520,.045,'sine',.035,0)}
+function fxCue(){tone(784,.12,'sine',.05,0);tone(1046.5,.16,'sine',.045,.11)}
 const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
 const near=(a,b)=>Math.abs(a-b)<1e-6;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -326,21 +372,36 @@ function icon(t, s = 40) {
 }
 
 /* ---------- motor de preguntas ---------- */
-function quiz(root,qs,onEnd,vis){
- let i=0;
+function quiz(root,qs,onEnd,vis,opts={}){
+ let i=0,streak=0,done=false;
+ const limit=opts.seconds||0;
+ let rem=limit,timer=null;
  const show=()=>{
+  if(done)return;
   const q=qs[i];
-  root.innerHTML=`<div class="qwrap ${vis?'':'solo'}">${vis?'<div id="qvis"></div>':''}<div><div class="qn">Pregunta ${i+1} de ${qs.length}</div><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="why"></div></div></div>`;
+  const hud=limit?`<div class="note" style="margin-bottom:8px"><b>Modo guardia:</b> <span id="tmr">${rem}s</span> · Racha: <b id="str">${streak}</b></div>`:'';
+  root.innerHTML=`${hud}<div class="qwrap ${vis?'':'solo'}">${vis?'<div id="qvis"></div>':''}<div><div class="qn">Pregunta ${i+1} de ${qs.length}</div><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="why"></div></div></div>`;
   if(vis)vis(q,$('#qvis'),false);
   $$('.opt').forEach(b=>b.onclick=()=>{
+   if(done)return;
    const k=+b.dataset.k,ok=k===q.a;
    $$('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===k)x.classList.add('bad')});
-   ok?beep(true):miss();
+   if(ok){streak++;beep(true)}else{streak=0;miss()}
+   if($('#str'))$('#str').textContent=streak;
    if(vis)vis(q,$('#qvis'),true);
    $('#why').innerHTML=`<div class="why"><b>${ok?'¡Bien ahí!':'Casi. La correcta está marcada.'}</b> ${q.w}<button class="btn" id="nx">${i<qs.length-1?'Siguiente':'Seguir'}</button></div>`;
-   $('#nx').onclick=()=>{i++;i<qs.length?show():onEnd()};$('#nx').focus();
+   $('#nx').onclick=()=>{i++;i<qs.length?show():finishQuiz()};$('#nx').focus();
   });
- };show();
+ };
+ const finishQuiz=()=>{if(done)return;done=true;clearInterval(timer);onEnd()};
+ if(limit){
+  timer=setInterval(()=>{
+   if(done){clearInterval(timer);return}
+   rem--;if($('#tmr'))$('#tmr').textContent=rem+'s';
+   if(rem<=0){clearInterval(timer);finishQuiz()}
+  },1000);
+ }
+ show();
 }
 const shufQ=q=>{const idx=shuffle(q.o.map((_,k)=>k));return{...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}};
 
@@ -444,7 +505,7 @@ function lvOhm(){
  const dir=(I,t)=>I>t?`Pasan ${fmt(I)} A, más de ${fmt(t)} A: la resistencia frena poco para esa tensión. Subí la R o bajá la V.`:`Pasan ${fmt(I)} A, menos de ${fmt(t)} A: la resistencia frena demasiado. Bajá la R o subí la V.`;
  let v=9,R=12,c=0,blown=false;
  r.innerHTML=`<p class="intro">La <span class="hl">ley de Ohm</span> dice que la corriente (I, en amperes) es igual a la tensión (V, en volts) dividida por la resistencia (R, en ohms). Más tensión empuja más corriente; más resistencia la frena. Elegí batería y resistencia y mirá cómo cambian las cargas que circulan.</p>
- <div class="grid2"><div><div class="fig" id="circ"></div><div class="panel" style="margin-top:12px"><div class="big" id="read"></div><div class="note" id="read2"></div></div></div>
+ <div class="grid2"><div><div class="fig" id="circ"></div><div class="panel" style="margin-top:12px"><div class="big" id="read"></div><div class="note" id="read2"></div><div class="note" id="zone" style="margin-top:4px"></div></div></div>
  <div><div class="mission" id="mis"></div><div class="lab">Batería (V)</div><div class="chips" id="cv">${VS.map(x=>`<button class="chip" data-v="${x}">${fmt(x)} V</button>`).join('')}</div>
  <div class="lab">Resistencia (R)</div><div class="chips" id="cr">${RS.map(x=>`<button class="chip" data-r="${x}">${x} Ω</button>`).join('')}</div>
  <button class="btn" id="chk">Comprobar</button><div class="fb" id="fb"></div></div></div>`;
@@ -463,10 +524,15 @@ function lvOhm(){
   <text x="200" y="242" text-anchor="middle" class="svgm">Fusible 5 A</text></svg>`;
   $('#read').innerHTML=blown?'<span style="color:var(--bad)">¡Fusible quemado!</span>':`I = ${fmt(v)} ÷ ${R} = ${fmt(I)} A`;
   $('#read2').textContent=blown?`Con ${fmt(v)} V y ${R} Ω pasarían ${fmt(I)} A, más de lo que aguanta. Subí la resistencia o bajá la tensión.`:`Potencia: P = V × I = ${fmt(P)} W`;
+  $('#zone').innerHTML=blown
+    ? '<b style="color:var(--bad)">Zona crítica:</b> superó los 5 A del fusible.'
+    : I>=3.5
+      ? '<b style="color:var(--red)">Zona alta:</b> corriente elevada, cerca del límite de 5 A.'
+      : '<b style="color:var(--ok)">Zona segura:</b> por debajo del límite de 5 A.';
   $$('#cv .chip').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));$$('#cr .chip').forEach(b=>b.classList.toggle('on',+b.dataset.r===R));
  };
  const mis=()=>{$('#mis').innerHTML=`Desafío ${c+1} de ${CH.length}: ${CH[c].t}<small>Pista: ${CH[c].h}</small>`};
- const change=()=>{const was=blown;draw();if(blown&&!was){miss();say(false,'¡Se quemó el fusible!',`Con ${fmt(v)} V y ${R} Ω pasarían ${fmt(v/R)} A, y el fusible aguanta 5 A. Su alambrecito interno se funde y corta el circuito para que no se quemen los cables. Cuenta como error.`)}};
+ const change=()=>{fxClick();const was=blown;draw();if(blown&&!was){miss();say(false,'¡Se quemó el fusible!',`Con ${fmt(v)} V y ${R} Ω pasarían ${fmt(v/R)} A, y el fusible aguanta 5 A. Su alambrecito interno se funde y corta el circuito para que no se quemen los cables. Cuenta como error.`)}};
  $('#cv').onclick=e=>{const b=e.target.closest('.chip');if(b){v=+b.dataset.v;change()}};
  $('#cr').onclick=e=>{const b=e.target.closest('.chip');if(b){R=+b.dataset.r;change()}};
  $('#chk').onclick=()=>{const fb=$('#fb');
@@ -511,6 +577,8 @@ function lvParl() {
 
   const draw = () => {
     const n = sp.length, gap = n ? Math.min(82, 245 / n) : 0;
+    const zNow = Z(), over = n > 0 && zNow < CH[c].z - 1e-6;
+    $('#dg').classList.toggle('warn', over);
     let s = '';
     const xs = sp.map((_, i) => 176 + gap / 2 + i * gap);
     if (!n) {
@@ -527,9 +595,9 @@ function lvParl() {
     }
 
     $('#dg').innerHTML = `<svg viewBox="0 0 448 232" role="img" aria-label="Amplificador de potencia y bafles conectados">
-      <rect x="10" y="54" width="104" height="122" rx="9" fill="#23282e" stroke="#111" stroke-width="1.8"/>
-      <rect x="16" y="60" width="92" height="14" rx="3" fill="#343c46"/>
-      <text x="62" y="71" text-anchor="middle" style="font:700 10px 'Barlow Condensed';letter-spacing:.05em;fill:#e9ecef">POTENCIA AUDIO</text>
+      <rect x="10" y="54" width="104" height="122" rx="9" fill="${over ? '#3a1a1a' : '#23282e'}" stroke="${over ? '#e3342f' : '#111'}" stroke-width="1.8"/>
+      <rect x="16" y="60" width="92" height="14" rx="3" fill="${over ? '#6e2320' : '#343c46'}"/>
+      <text x="62" y="71" text-anchor="middle" style="font:700 10px 'Barlow Condensed';letter-spacing:.05em;fill:#e9ecef">${over ? 'SOBRECARGA Ω' : 'POTENCIA AUDIO'}</text>
       <text x="62" y="112" text-anchor="middle" style="font:700 17px 'Barlow Condensed';fill:#fff">AMPLI</text>
       <text x="62" y="131" text-anchor="middle" style="font:500 12.5px Barlow;fill:#b9c0c8">pide ${CH[c].z} Ω</text>
       <circle cx="114" cy="90" r="7" fill="#d93025" stroke="#111" stroke-width="1.5"/>
@@ -545,7 +613,7 @@ function lvParl() {
       ? sp.join(' + ') + ` = ${fmt(z)} Ω`
       : (new Set(sp).size === 1 ? `${sp[0]} Ω ÷ ${n} = ${fmt(z)} Ω` : `1 ÷ (${sp.map(x => '1/' + x).join(' + ')}) = ${fmt(z)} Ω`);
     $$('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
-    $$('#dg [data-i]').forEach(g => { g.onclick = () => { sp.splice(+g.dataset.i, 1); draw(); }; });
+    $$('#dg [data-i]').forEach(g => { g.onclick = () => { fxClick(); sp.splice(+g.dataset.i, 1); draw(); }; });
   };
 
   const mis = () => {
@@ -554,9 +622,9 @@ function lvParl() {
     sp = []; draw();
   };
 
-  $$('[data-m]').forEach(b => { b.onclick = () => { mode = b.dataset.m; draw(); }; });
-  $('#tray').onclick = e => { const b = e.target.closest('[data-z]'); if (b && sp.length < 4) { sp.push(+b.dataset.z); draw(); } };
-  $('#clr').onclick = () => { sp = []; draw(); };
+  $$('[data-m]').forEach(b => { b.onclick = () => { fxClick(); mode = b.dataset.m; draw(); }; });
+  $('#tray').onclick = e => { const b = e.target.closest('[data-z]'); if (b && sp.length < 4) { fxClick(); sp.push(+b.dataset.z); draw(); } };
+  $('#clr').onclick = () => { fxClick(); sp = []; draw(); };
   $('#chk').onclick = () => {
     const z = Z(), t = CH[c].z;
     if (sp.length < 2) { say(null, '', 'Necesitás al menos dos parlantes para conectar en serie o en paralelo.'); return; }
@@ -593,7 +661,7 @@ function lvBobina(){
  const r=frame(L4);let sel=null,left=shuffle(CARDS.map((c,i)=>i)),got={R:0,C:0,L:0};
  r.innerHTML=`<p class="intro">Resistencia, capacitor y bobina son los tres componentes pasivos básicos. Primero clasificá cada tarjeta: tocá una y después tocá la caja que le corresponde.</p><div id="pile" class="pile"></div><div class="bins">${Object.keys(BIN).map(k=>`<button class="bin" data-b="${k}"><h3><svg width="54" height="28" viewBox="0 0 54 28">${BIN[k][1]}</svg>${BIN[k][0]}</h3><div class="got" id="g${k}">0 de ${CARDS.filter(c=>c[1]===k).length}</div></button>`).join('')}</div><div class="fb" id="fb"></div>`;
  const pile=()=>{$('#pile').innerHTML=left.map(i=>`<button class="tcard ${sel===i?'sel':''}" data-c="${i}">${CARDS[i][0]}</button>`).join('');$$('.bin').forEach(b=>b.classList.toggle('ready',sel!==null))};
- $('#pile').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sel=+b.dataset.c;pile()}};
+ $('#pile').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fxClick();sel=+b.dataset.c;pile()}};
  $$('.bin').forEach(b=>b.onclick=()=>{if(sel===null){say(null,'','Primero tocá una tarjeta y después la caja.');return}
   const k=b.dataset.b,ok=CARDS[sel][1]===k,fb=$('#fb');
   if(ok){beep(true);got[k]++;$('#g'+k).textContent=got[k]+' de '+CARDS.filter(c=>c[1]===k).length;left=left.filter(i=>i!==sel);say(true,`Sí, ${BIN[k][0].toLowerCase()}.`,CARDS[sel][2]);sel=null;pile();if(!left.length)nx(()=>cross(r),'Siguiente: armar el bafle')}
@@ -605,7 +673,7 @@ function cross(r){
  const sv=(big)=>`<svg width="${big?64:44}" height="${big?64:44}" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="8" fill="var(--steel)"/><circle cx="32" cy="32" r="${big?22:13}" fill="#555" stroke="#ddd" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#ddd"/></svg>`;
  const row=(k,name,big,txt)=>`<div class="panel" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px"><div style="font:700 18px 'Barlow Condensed';background:var(--steel);color:#fff;padding:10px 14px;border-radius:8px">AMPLI</div><span style="flex:0 0 24px;border-top:4px solid var(--ink)"></span><div class="chips" style="margin:0">${Object.keys(BIN).map(b=>`<button class="chip" data-s="${k}" data-v="${b}">${BIN[b][0]}</button>`).join('')}</div><span style="flex:0 0 24px;border-top:4px solid var(--ink)"></span>${sv(big)}<div><b>${name}</b><div class="note">${txt}</div></div></div>`;
  r.innerHTML=`<p class="intro">¡Clasificación completa! Ahora, el misterio del video “El poder de la bobina”: ¿por qué los bafles de calidad tienen <span class="hl">woofer</span> y <span class="hl">tweeter</span>? Armá el divisor de frecuencias (crossover): elegí qué componente va en el camino de cada parlante.</p>${row('w','Woofer',true,'Reproduce los graves')}${row('t','Tweeter',false,'Reproduce los agudos')}<button class="btn" id="tst" style="margin-top:14px">Probar el bafle</button><div class="fb" id="fb"></div>`;
- r.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;pick[b.dataset.s]=b.dataset.v;$$(`[data-s="${b.dataset.s}"]`).forEach(x=>x.classList.toggle('on',x===b))};
+ r.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;fxClick();pick[b.dataset.s]=b.dataset.v;$$(`[data-s="${b.dataset.s}"]`).forEach(x=>x.classList.toggle('on',x===b))};
  $('#tst').onclick=()=>{const fb=$('#fb');if(!pick.w||!pick.t){say(null,'','Elegí un componente para cada camino.');return}
   if(pick.w==='L'&&pick.t==='C'){beep(true);r.onclick=null;$('#tst').disabled=true;say(true,'¡Suena limpio!','La bobina se opone a los cambios rápidos de corriente (los agudos), así que al woofer le llegan solo los graves. El capacitor hace lo contrario: frena los graves y deja pasar los agudos al tweeter. Si el tweeter recibiera graves, su conito chico se rompería.');nx(()=>fara(r))}
   else{miss();say(false,'Así el bafle no suena bien.',pick.w==='R'||pick.t==='R'?'Una resistencia frena todas las frecuencias por igual: baja el volumen, pero no separa graves de agudos.':pick.w===pick.t?'Pusiste el mismo componente en los dos caminos, así que los dos parlantes reciben lo mismo. Hace falta uno que deje pasar graves y otro que deje pasar agudos.':'Está al revés: el capacitor le mandaría agudos al woofer y la bobina, graves al tweeter, que con su cono chico se puede romper. ¿Cuál se opone a los cambios rápidos de corriente?')}};
@@ -636,10 +704,15 @@ function lvTran(){umbral(frame(L5))}
 function umbral(r){
  let v=0;
  r.innerHTML=`<p class="intro">El transistor NPN es un <span class="hl">sándwich de silicio</span>: dos capas N (con electrones de sobra) y una P en el medio (con “huecos”). Entre ellas se forma una barrera que no deja pasar la corriente del colector al emisor. La llave para abrirla es la <b>base</b>.</p>
- <div class="grid2"><div class="fig" id="tv" style="padding:18px"></div><div><div class="mission">Paso 1 de 4 · El cartel AL AIRE lo prende un transistor. Encontrá la <b>mínima</b> tensión de base que lo enciende.<small>Mové el control y mirá qué pasa con la barrera roja.</small></div>
+ <div class="grid2"><div class="fig" id="tv" style="padding:18px;text-align:center"></div><div><div class="mission">Paso 1 de 4 · El cartel AL AIRE lo prende un transistor. Encontrá la <b>mínima</b> tensión de base que lo enciende.<small>Mové el control y mirá qué pasa con la barrera roja.</small></div>
  <label class="lab" for="vb">Tensión en la base: <b id="vbv">0 V</b></label><input type="range" id="vb" min="0" max="1.2" step="0.1" value="0" style="width:100%;height:44px;accent-color:var(--red)">
  <button class="btn" id="chk">Esta es la mínima</button><div class="fb" id="fb"></div></div></div>`;
- const draw=()=>{const on=v>=.7-1e-9;$('#tv').innerHTML=npnSvg(on,on?'AIRE':'',fmt(v)+' V',320);$('#vbv').textContent=fmt(v)+' V'};
+ const draw=()=>{
+  const on=v>=.7-1e-9;
+  const stLabel=!on?'CORTE (0 · Barrera cerrada)':near(v,.7)?'UMBRAL / ACTIVA (1)':'SATURACIÓN (1 · Conducción plena)';
+  $('#tv').innerHTML=npnSvg(on,on?'AIRE':'',fmt(v)+' V',320)+`<div class="state-tag ${on?'on':''}">${stLabel}</div>`;
+  $('#vbv').textContent=fmt(v)+' V';
+ };
  $('#vb').oninput=e=>{v=+e.target.value;draw()};
  $('#chk').onclick=()=>{
   if(near(v,.7)){beep(true);$('#chk').disabled=true;say(true,'¡Exacto, 0,7 V!','El silicio empieza a conducir a unos 0,7 V. Por debajo, la capa P es una barrera y el transistor está en <b>0</b> (apagado). Desde ahí, la barrera se abre y pasa corriente: <b>1</b> (encendido). Es un interruptor sin partes que se muevan, y puede cambiar millones de veces por segundo.');nx(()=>amplif(r))}
@@ -675,7 +748,7 @@ function gates(r){
   $('#tt').innerHTML=`<tr><th>${G.a}</th><th>${G.b}</th><th>${G.out}</th></tr>`+[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>{const k=m+a+b,v=m==='S'?a&&b:a||b;return `<tr style="${a===A&&b===B?'background:var(--pan2);font-weight:700':''}"><td>${a}</td><td>${b}</td><td>${seen[k]?(v?'prende':'apagado'):'?'}</td></tr>`}).join('');
  };
  const mis=()=>{$('#mis').innerHTML=`Situación ${g+1} de ${GS.length}: ${GS[g].t}<small>Elegí serie o paralelo y probá las cuatro combinaciones.</small>`;A=0;B=0;m='P';seen={};$('#chk').disabled=false;draw()};
- r.onclick=e=>{const i=e.target.closest('[data-i]'),k=e.target.closest('[data-g]');if(i){i.dataset.i==='A'?A^=1:B^=1;draw()}if(k){m=k.dataset.g;draw()}};
+ r.onclick=e=>{const i=e.target.closest('[data-i]'),k=e.target.closest('[data-g]');if(i){fxClick();i.dataset.i==='A'?A^=1:B^=1;draw()}if(k){fxClick();m=k.dataset.g;draw()}};
  $('#chk').onclick=()=>{const G=GS[g];
   if(m===G.need){beep(true);$('#chk').disabled=true;say(true,'¡Funciona como tiene que funcionar!',G.ok);g++;nx(()=>{if(g<GS.length){say(null,'','');mis()}else{r.onclick=null;bits(r)}},g<GS.length?'Siguiente situación':'Siguiente paso')}
   else{miss();say(false,'Así no.',G.bad)}};
@@ -697,7 +770,7 @@ function bits(r){
   if(T.k==='enc'){st=[0,0,0,0];$('#mis').innerHTML=`Muestra ${c+1} de ${BT.length} · <b>Codificá:</b> el vúmetro marca ${T.n}. Escribilo en binario prendiendo transistores.<small>Empezá por el que vale más y preguntate si entra.</small>`}
   else{st=W.map(w=>T.n&w?1:0);$('#mis').innerHTML=`Muestra ${c+1} de ${BT.length} · <b>Decodificá:</b> llegó la muestra ${st.join('')}. ¿Qué nivel tiene que mostrar el vúmetro?<small>Sumá el valor de los transistores prendidos y tocá esa barra.</small>`}
   $('#chk').disabled=false;draw()};
- r.onclick=e=>{const t=e.target.closest('[data-t]'),v=e.target.closest('[data-v]');if(t){st[+t.dataset.t]^=1;draw()}if(v&&!v.disabled){lv=+v.dataset.v;draw()}};
+ r.onclick=e=>{const t=e.target.closest('[data-t]'),v=e.target.closest('[data-v]');if(t){fxClick();st[+t.dataset.t]^=1;draw()}if(v&&!v.disabled){fxClick();lv=+v.dataset.v;draw()}};
  const expl=n=>{const p=W.filter(w=>n&w);return `${n} = ${p.join(' + ')} → ${W.map(w=>n&w?1:0).join('')}`};
  $('#chk').onclick=()=>{const T=BT[c];let ok,why;
   if(T.k==='enc'){const s=sum();ok=s===T.n;why=ok?`${expl(T.n)}. Así guarda la placa de audio cada medida de la onda.`:`Tus transistores prendidos suman ${s}${s?` (${W.filter((w,i)=>st[i]).join(' + ')})`:''}, no ${T.n}. Probá así: ¿entra el 8 en ${T.n}? Si entra, prendelo y restá; seguí con el 4, el 2 y el 1.`}
@@ -733,30 +806,42 @@ const DV=[
  {id:'mon',ok:'CONTROL ROOM tiene su propio volumen: podés bajar los monitores, por ejemplo cuando abrís el micrófono, sin tocar lo que sale al aire.',side:'out',n:'Monitores activos',s:'Parlantes del control',cab:'trs',j:['crm'],tip:'Los monitores se alimentan desde CONTROL ROOM con TRS balanceado, así se pueden bajar sin tocar lo que sale al aire.'},
  {id:'hp',ok:'Para auriculares, el TRS lleva estéreo: punta = izquierdo, anillo = derecho, cuerpo = masa.',side:'out',n:'Auriculares del locutor',s:'Plug estéreo',cab:'trs',j:['phn'],tip:'Los auriculares van a PHONES con plug TRS: punta = izquierdo, anillo = derecho, cuerpo = masa.'}];
 function lvEstudio(){
- const r=frame(L6);let sel=null,conn={},ph={ch1:0,ch2:0},pend=null;
- r.innerHTML=`<p class="intro">Esto fue lo más difícil en la práctica, así que acá se practica en serio. Tocá un equipo, después el conector de la consola donde va, y elegí el cable. Cuando esté todo, salí al aire. Ninguna conexión mal hecha rompe nada: probá, equivocate y aprendé.</p>
+ const r=frame(L6);let sel=null,conn={},ph={ch1:0,ch2:0},muted={},cueKey=null,onAir=false,cueTimer=null;
+ r.innerHTML=`<p class="intro">Esto fue lo más difícil en la práctica, así que acá se practica en serio. Tocá un equipo, después el conector de la consola donde va, y elegí el cable. Podés probar cada canal por <b>CUE</b> (preescucha) y abrir o cerrar su tecla <b>ON/OFF</b>. Cuando esté todo, salí al aire.</p>
  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><div class="onair" id="oa">AL AIRE</div><div class="vu" id="vu"><i></i><i></i><i></i><i></i></div><button class="btn" id="go">Salir al aire</button></div>
  <div class="studio" id="st"><svg class="cables" id="cb"></svg>
  <div class="col"><h3>Fuentes (lo que entra)</h3>${DV.filter(d=>d.side==='in').map(dev).join('')}</div>
- <div class="console"><h3>CONSOLA</h3><div class="sect">Entradas</div>${['ch1','ch2','ch34','ch56','ch78'].map(jack).join('')}<div class="sect">Salidas</div>${['mst','crm','phn'].map(jack).join('')}</div>
+ <div class="air1-panel" id="air1"><div class="air1-top"><span class="air1-brand">AIR 1 · CONSOLA</span><div class="air1-meters" aria-hidden="true"><span class="air1-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="air1-pilot ${onAir?'on':''}" id="air1-onair">ON AIR</span><span class="air1-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="sect">Entradas</div>${['ch1','ch2','ch34','ch56','ch78'].map(jack).join('')}<div class="sect">Salidas</div>${['mst','crm','phn'].map(jack).join('')}</div>
  <div class="col"><h3>Destinos (lo que sale)</h3>${DV.filter(d=>d.side==='out').map(dev).join('')}</div></div>
  <div class="fb" id="fb" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:5"></div>
  <div class="cheat" style="margin-top:18px"><div class="card"><h3>Balanceado</h3><p>XLR y TRS llevan la señal dos veces: una normal y otra invertida, más la masa. En la entrada se restan y <span class="hl">el ruido que se metió en el camino se cancela</span>. Ideal para cables largos. XLR: pin 1 masa, pin 2 vivo (+), pin 3 frío (−).</p></div><div class="card"><h3>No balanceado</h3><p>TS, RCA y miniplug: un solo conductor de señal y masa. Más baratos, pero juntan ruido en distancias largas. Típicos de equipos hogareños.</p></div><div class="card"><h3>Phantom +48 V</h3><p>El micrófono condenser necesita energía para funcionar. La consola se la manda por el mismo cable XLR al activar el botón 48V del canal. El dinámico no la necesita.</p></div></div>`;
+ function isOn(j){const used=Object.values(conn).some(c=>c.j===j);return used&&!muted[j]}
  function dev(d){const done=conn[d.id];return `<button class="dev ${sel===d.id?'sel':''} ${done?'done':''}" data-d="${d.id}" id="d-${d.id}">${done?icon(done.c,36):'<svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="8" fill="none" stroke="#6b7682" stroke-width="2" stroke-dasharray="4 3"/><text x="18" y="24" text-anchor="middle" style="font:700 16px Barlow;fill:#9ea7b1">?</text></svg>'}<span><b>${d.n}</b><small>${d.s}${done?' · conectado a '+JK[done.j].n:''}</small></span></button>`}
- function jack(j){const J=JK[j],used=Object.values(conn).some(c=>c.j===j);return `<div class="jrow"><button class="jk ${used?'used':''} ${sel?'armed':''}" data-j="${j}" id="j-${j}"><b>${J.n}</b><small>${J.t}</small></button>${J.ph?`<button class="ph ${ph[j]?'on':''}" data-p="${j}" aria-pressed="${!!ph[j]}">48V</button>`:''}</div>`}
+ function jack(j){const J=JK[j],used=Object.values(conn).some(c=>c.j===j),active=isOn(j),cued=cueKey===j;
+  const kind=(j==='ch1'||j==='ch2')?'mic':(J.io==='out'?'out':'line');
+  return `<div class="air1-strip ${kind} ${active?'is-live':''}">
+   <div style="min-width:0"><button class="jk ${used?'used':''} ${sel?'armed':''}" data-j="${j}" id="j-${j}"><b>${J.n}</b><small>${J.t}</small></button></div>
+   <div class="air1-fader-slot" aria-hidden="true"><span class="air1-cap"></span></div>
+   <div style="display:flex;gap:4px;align-items:center">
+    ${J.ph?`<button class="ph ${ph[j]?'on':''}" data-p="${j}" aria-pressed="${!!ph[j]}">48V</button>`:''}
+    <button type="button" class="air1-cue ${cued?'on':''}" data-c="${j}" title="Preescucha CUE">CUE</button>
+    <button type="button" class="air1-onkey" data-m="${j}" ${used?'':'disabled'}>${active?'ON':'OFF'}</button>
+   </div></div>`}
  const fb=(ok,t,x)=>say(ok,x===undefined?'':t,x===undefined?t:x);
  const redraw=()=>{
   $$('.dev').forEach(b=>{const d=DV.find(x=>x.id===b.dataset.d);b.outerHTML=dev(d)});
-  $$('.jrow').forEach(w=>{w.outerHTML=jack(w.querySelector('.jk').dataset.j)});
+  $$('.air1-strip').forEach(w=>{const j=w.querySelector('[data-j]').dataset.j;w.outerHTML=jack(j)});
+  $('#air1-onair')?.classList.toggle('on',onAir);
   cables();
  };
  function cables(){
   const st=$('#st'),R=st.getBoundingClientRect(),svg=$('#cb');let s='';
   for(const id in conn){const d=DV.find(x=>x.id===id),a=$('#d-'+id).getBoundingClientRect(),b=$('#j-'+conn[id].j).getBoundingClientRect();
+   const liveCls=onAir&&isOn(conn[id].j)?'cable-live':'';
    const wide=getComputedStyle(st).gridTemplateColumns.split(' ').length>1;
    let x1,y1,x2,y2;
-   if(wide){if(d.side==='in'){x1=a.right-R.left;x2=b.left-R.left}else{x1=a.left-R.left;x2=b.right-R.left}y1=a.top+a.height/2-R.top;y2=b.top+b.height/2-R.top;const m=(x1+x2)/2;s+=`<path d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}" stroke="${CAB[conn[id].c].c}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`}
-   else{x1=a.right-R.left-8;y1=a.top+a.height/2-R.top;x2=b.right-R.left-8;y2=b.top+b.height/2-R.top;const bx=R.width-6;s+=`<path d="M${x1} ${y1} C${bx} ${y1} ${bx} ${y2} ${x2} ${y2}" stroke="${CAB[conn[id].c].c}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`}}
+   if(wide){if(d.side==='in'){x1=a.right-R.left;x2=b.left-R.left}else{x1=a.left-R.left;x2=b.right-R.left}y1=a.top+a.height/2-R.top;y2=b.top+b.height/2-R.top;const m=(x1+x2)/2;s+=`<path class="${liveCls}" d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}" stroke="${CAB[conn[id].c].c}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`}
+   else{x1=a.right-R.left-8;y1=a.top+a.height/2-R.top;x2=b.right-R.left-8;y2=b.top+b.height/2-R.top;const bx=R.width-6;s+=`<path class="${liveCls}" d="M${x1} ${y1} C${bx} ${y1} ${bx} ${y2} ${x2} ${y2}" stroke="${CAB[conn[id].c].c}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`}}
   svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);svg.innerHTML=s;
  }
  const ro=new ResizeObserver(cables);ro.observe($('#st'));
@@ -765,15 +850,23 @@ function lvEstudio(){
   p.innerHTML=`<div class="wrap"><b>¿Con qué cable conectás ${d.n} a ${JK[j].n}?</b> <button class="btn alt" id="pkx" style="float:right;min-height:36px;padding:4px 12px;font-size:16px">Cancelar</button><div class="cabs">${Object.keys(CAB).map(k=>`<button class="cab" data-k="${k}">${icon(k,36)}<span><b>${CAB[k].n}</b><small>${CAB[k].d}</small></span></button>`).join('')}</div></div>`;
   document.body.appendChild(p);$('#pkx').onclick=closeP;
   p.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;closeP();
-   if(k===d.cab){conn[d.id]={j,c:k};sel=null;beep(true);fb(true,`¡Conectado! ${d.n} → ${JK[j].n} con ${CAB[k].n}.`,d.ok);redraw()}
+   if(k===d.cab){conn[d.id]={j,c:k};muted[j]=0;sel=null;beep(true);fb(true,`¡Conectado! ${d.n} → ${JK[j].n} con ${CAB[k].n}.`,d.ok);redraw()}
    else{miss();let t=`${CAB[k].n} no sirve acá. ${d.tip}`;if(k==='ts'&&d.cab==='trs')t=d.id==='hp'?'Entra en el jack, pero el TS es mono: escucharías un solo oído. Los auriculares estéreo usan TRS.':'Entra físicamente en el jack, pero el TS no es balanceado: perdés la cancelación de ruido. Usá TRS.';fb(false,t)}};
   p.querySelector('.cab').focus();
  }
  function closeP(){const p=$('#pk');if(p)p.remove()}
  r.onclick=e=>{
-  const dv=e.target.closest('[data-d]'),jk=e.target.closest('[data-j]'),pb=e.target.closest('[data-p]');
-  if(pb){ph[pb.dataset.p]^=1;redraw();fb(null,ph[pb.dataset.p]?`48V activado en ${JK[pb.dataset.p].n}.`:`48V apagado en ${JK[pb.dataset.p].n}.`);return}
-  if(dv){const id=dv.dataset.d;if(conn[id]){delete conn[id];fb(null,'Desconectaste ese equipo. Elegí de nuevo dónde va.')}sel=id;redraw();if(!conn[id])fb(null,`Elegiste ${DV.find(x=>x.id===id).n}. Ahora tocá un conector de la consola.`);return}
+  const dv=e.target.closest('[data-d]'),jk=e.target.closest('[data-j]'),pb=e.target.closest('[data-p]'),cb=e.target.closest('[data-c]'),mb=e.target.closest('[data-m]');
+  if(cb){
+   const j=cb.dataset.c;cueKey=j;fxCue();
+   if(!onAir){$('#vu').parentElement.classList.add('live');$('#air1')?.classList.add('live')}
+   clearTimeout(cueTimer);
+   cueTimer=setTimeout(()=>{cueKey=null;if(!onAir){$('#vu')?.parentElement.classList.remove('live');$('#air1')?.classList.remove('live')}redraw()},900);
+   redraw();fb(null,`CUE en ${JK[j].n}: escuchando señal en preescucha (no sale al aire).`);return;
+  }
+  if(mb){const j=mb.dataset.m;if(!Object.values(conn).some(c=>c.j===j))return;fxClick();muted[j]=!muted[j];redraw();fb(null,`${JK[j].n} ahora está ${isOn(j)?'ON (abierto)':'OFF (cerrado)'}.`);return}
+  if(pb){ph[pb.dataset.p]^=1;fxClick();redraw();fb(null,ph[pb.dataset.p]?`48V activado en ${JK[pb.dataset.p].n}.`:`48V apagado en ${JK[pb.dataset.p].n}.`);return}
+  if(dv){const id=dv.dataset.d;if(conn[id]){const oldJ=conn[id].j;delete conn[id];if(!Object.values(conn).some(c=>c.j===oldJ))muted[oldJ]=0;fb(null,'Desconectaste ese equipo. Elegí de nuevo dónde va.')}sel=id;fxClick();redraw();if(!conn[id])fb(null,`Elegiste ${DV.find(x=>x.id===id).n}. Ahora tocá un conector de la consola.`);return}
   if(jk){const j=jk.dataset.j;if(!sel){fb(null,'Primero tocá un equipo de los costados.');return}
    if(Object.values(conn).some(c=>c.j===j)){fb(false,'Ese conector ya está ocupado. Tocá el equipo conectado para soltarlo.');return}
    const d=DV.find(x=>x.id===sel);
@@ -788,10 +881,12 @@ function lvEstudio(){
   const miss1=DV.filter(d=>!conn[d.id]);const cj=conn.con&&conn.con.j;
   if(miss1.length){miss();fb(false,'Todavía no podés salir al aire.',`Falta conectar: ${miss1.map(d=>d.n).join(', ')}. Si sale al aire así, esas fuentes no se escuchan o no hay forma de controlar lo que sale.`);return}
   if(!ph[cj]){miss();fb(false,'Todo suena… menos el invitado.','El micrófono condenser tiene una pequeña electrónica adentro que necesita energía. La consola se la manda por el mismo cable XLR cuando activás el botón 48V de su canal (phantom power).');return}
-  const dj=conn.dyn.j;$('#oa').classList.add('lit');$('#vu').parentElement.classList.add('live');beep(true);
+  const dj=conn.dyn.j;onAir=true;
+  $('#oa').classList.add('lit');$('#air1-onair')?.classList.add('on');$('#vu').parentElement.classList.add('live');$('#air1')?.classList.add('live');
+  cables();beep(true);
   fb(true,'¡Estás al aire!',`La señal va de los micrófonos y fuentes a la consola, de MASTER al procesador, al transmisor y a la antena.${ph[dj]?' (Dejaste 48V en el dinámico: con XLR balanceado no le hace daño, pero no lo necesita.)':''}`);
   $('#go').disabled=true;
-  nx(()=>{ro.disconnect();r.onclick=null;quiz(r,[
+  nx(()=>{clearTimeout(cueTimer);ro.disconnect();r.onclick=null;quiz(r,[
    {q:'¿Por qué el XLR balanceado junta menos ruido en un cable largo?',o:['Porque lleva la señal dos veces, una invertida, y en la entrada se restan: el ruido se cancela','Porque el cable es más grueso','Porque los pines son dorados'],a:0,w:'El ruido entra igual en los dos conductores. Al restar las dos copias, la señal se suma y el ruido desaparece.'},
    {q:'¿Cuál de estos conectores NO es balanceado?',o:['XLR','TRS mono balanceado','RCA'],a:2,w:'RCA tiene solo vivo y masa. Es de equipos hogareños, como el reproductor de CD.'},
    {q:'¿Quién necesita phantom power de +48 V?',o:['El micrófono condenser','El micrófono dinámico','Los parlantes pasivos'],a:0,w:'El condenser tiene electrónica adentro. El dinámico genera su señal solo, con una bobina y un imán (Faraday).'},
@@ -840,7 +935,7 @@ function lvProto() {
   let c = 0, placed = [], sel = null, pend = null, lit = 0, solved = false, used = [0, 0, 0, 0], fadeT = null;
   const X = i => 114 + i * 32, ROWS = { p: 38, n: 64, a: 104, b: 130, c: 156, d: 196, e: 222 }, COLS = 14;
 
-  r.innerHTML = `<p class="intro">Un <span class="hl">protoboard</span> sirve para armar circuitos sin soldar. Por dentro, cada columna de 5 agujeros (a–c arriba del canal central y d–e abajo) está unida, y los rieles <b style="color:var(--red)">+</b> y <b>−</b> van a lo largo conectándose a la fuente de 9 V. Elegí una pieza, tocá un agujero para cada pata y probá. Tocá una pieza colocada para sacarla. Tenés <b>3 ayudas</b> para todo el taller: si las gastás y necesitás más, hay que empezar desde cero.</p>
+  r.innerHTML = `<p class="intro">Un <span class="hl">protoboard</span> sirve para armar circuitos sin soldar. Por dentro, cada columna de 5 agujeros (a–c arriba del canal central y d–e abajo) está unida, y los rieles <b style="color:var(--red)">+</b> y <b>−</b> van a lo largo conectándose a la fuente de 9 V. Pasá el cursor sobre un agujero para ver qué contactos comparten conexión interna.</p>
   <div class="grid2"><div><div class="fig pb-shell" id="pb"></div><div class="note" id="st" style="margin-top:8px;min-height:24px"></div></div>
   <div><div class="mission" id="mis"></div><div class="lab">Piezas disponibles (tocá una para ver qué es)</div><div class="chips" id="tray"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="chk">Probar circuito</button><button class="btn alt" id="hlp"></button><button class="btn alt" id="clr">Sacar todo</button></div><div class="fb" id="fb"></div></div></div>`;
@@ -932,7 +1027,7 @@ function lvProto() {
       for (let i = 0; i < COLS; i++) {
         const id = row + i, x = X(i), y = ROWS[row];
         const fill = pend === id ? 'var(--yel)' : occ.has(id) ? '#6c757d' : '#2d3238';
-        h += `<g class="pb-hole-hit" data-h="${id}">
+        h += `<g class="pb-hole-hit" data-h="${id}" data-row="${row}" data-col="${i}">
           <rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" rx="2.5" fill="${fill}" stroke="#14171a" stroke-width="1"/>
           <circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
         </g>`;
@@ -963,6 +1058,18 @@ function lvProto() {
       ${placed.map(body).join('')}
     </svg>`;
     tray();
+    $('#pb').onmouseover = e => {
+      const ho = e.target.closest('.pb-hole-hit');
+      $$('.pb-hole-hit').forEach(x => x.classList.remove('bus-hi'));
+      if (!ho) return;
+      const row = ho.dataset.row, col = ho.dataset.col;
+      if (row === 'p' || row === 'n') {
+        $$(`.pb-hole-hit[data-row="${row}"]`).forEach(x => x.classList.add('bus-hi'));
+      } else {
+        $$(`.pb-hole-hit[data-col="${col}"]:not([data-row="p"]):not([data-row="n"])`).forEach(x => x.classList.add('bus-hi'));
+      }
+    };
+    $('#pb').onmouseleave = () => $$('.pb-hole-hit').forEach(x => x.classList.remove('bus-hi'));
   };
 
   const status = t => { $('#st').innerHTML = t || ''; };
@@ -975,7 +1082,7 @@ function lvProto() {
   r.onclick = e => {
     const tp = e.target.closest('[data-p]'), ho = e.target.closest('[data-h]'), pc = e.target.closest('[data-pid]');
     if (tp) {
-      if (solved) return;
+      if (solved) return; fxClick();
       const id = tp.dataset.p;
       if (sel === id) { sel = null; pend = null; status('Elegí una pieza.'); draw(); return; }
       sel = id; pend = null; say(null, `${PT[id].n}.`, PT[id].f);
@@ -984,16 +1091,16 @@ function lvProto() {
     }
     if (solved) return;
     if (pc && !sel) {
-      const p = placed[+pc.dataset.pid]; placed.splice(+pc.dataset.pid, 1);
+      fxClick(); const p = placed[+pc.dataset.pid]; placed.splice(+pc.dataset.pid, 1);
       status(`Sacaste: ${PT[p.id].n}.`); draw(); return;
     }
     if (ho) {
       const h = ho.dataset.h;
       if (!sel) { status('Primero elegí una pieza de la bandeja.'); return; }
       if (placed.some(p => p.a === h || p.b === h)) { status('Ese agujero ya tiene una pata. Usá otro de la misma columna.'); return; }
-      if (!pend) { pend = h; status(PT[sel].pol ? 'Ahora el agujero para la pata − (la corta).' : 'Ahora el agujero para la otra pata.'); draw(); return; }
-      if (pend === h) { pend = null; status('Cancelado. Tocá el agujero para la primera pata.'); draw(); return; }
-      placed.push({ id: sel, a: pend, b: h }); pend = null;
+      if (!pend) { fxClick(); pend = h; status(PT[sel].pol ? 'Ahora el agujero para la pata − (la corta).' : 'Ahora el agujero para la otra pata.'); draw(); return; }
+      if (pend === h) { fxClick(); pend = null; status('Cancelado. Tocá el agujero para la primera pata.'); draw(); return; }
+      fxClick(); placed.push({ id: sel, a: pend, b: h }); pend = null;
       const id = sel; if (left(id) < 1) sel = null;
       status(sel ? 'Colocada. Podés poner otra igual o elegir otra pieza.' : 'Colocada. Elegí la próxima pieza.');
       draw();
@@ -1071,7 +1178,7 @@ function lvProto() {
     say(null, `Ayuda ${H} de 3.`, PC[c].h[k]); tray();
   };
 
-  $('#clr').onclick = () => { if (solved) return; placed = []; sel = null; pend = null; status('Protoboard vacío. Elegí una pieza.'); draw(); };
+  $('#clr').onclick = () => { if (solved) return; fxClick(); placed = []; sel = null; pend = null; status('Protoboard vacío. Elegí una pieza.'); draw(); };
   mis();
 }
 
@@ -1098,7 +1205,16 @@ const BANK=[
  {q:'Una resistencia con bandas naranja, naranja, marrón vale…',o:['330 Ω','33 Ω','3.300 Ω'],a:0,w:'Naranja = 3, naranja = 3, marrón = un cero: 330 Ω.'},
  {q:'¿Qué pata del LED va hacia el + de la batería?',o:['La larga (ánodo)','La corta (cátodo)','Da igual'],a:0,w:'El LED es un diodo: solo conduce del ánodo (pata larga) al cátodo (pata corta).'},
  {q:'Por qué el condenser no suena si olvidaste…',o:['Activar el phantom de +48 V','Poner pilas en la consola','Conectar el RCA'],a:0,w:'Sin phantom, la electrónica interna del condenser no funciona.'}];
-function lvExam(){const r=frame(L7);const qs=shuffle(BANK).slice(0,10).map(shufQ);r.innerHTML=`<p class="intro">Diez preguntas al azar de todos los canales. Cada vez que lo juegues salen otras.</p><button class="btn" id="st">Empezar</button>`;$('#st').onclick=()=>quiz(r,qs,finish)}
+function lvExam(){
+ const r=frame(L7);
+ r.innerHTML=`<p class="intro">Elegí cómo querés rendir: en <b>Repaso libre</b> vas a tu ritmo con 10 preguntas al azar; en <b>Modo guardia</b> tenés 60 segundos para responder la mayor cantidad posible y sumar racha.</p><div class="chips"><button class="chip on" data-mode="free">Repaso libre (10)</button><button class="chip" data-mode="guard">Modo guardia (60 s)</button></div><button class="btn" id="st">Empezar</button>`;
+ let mode='free';
+ $$('[data-mode]').forEach(b=>b.onclick=()=>{fxClick();mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#st').onclick=()=>{
+  const qs=shuffle(BANK).slice(0,mode==='guard'?BANK.length:10).map(shufQ);
+  quiz(r,qs,finish,null,{seconds:mode==='guard'?60:0});
+ };
+}
 
 /* ---------- niveles ---------- */
 const L1={id:'tab',n:1,name:'El tablero de casa',topic:'Electricidad',sub:'Térmica, disyuntor, jabalina y trifásico',run:lvTablero};
@@ -1108,7 +1224,7 @@ const L4={id:'bob',n:4,name:'El poder de la bobina',topic:'Electrónica',sub:'Re
 const L5={id:'tra',n:5,name:'Mil millones de interruptores',topic:'Tecnologías digitales',sub:'Transistor NPN y números binarios',run:lvTran};
 const L6={id:'est',n:6,name:'Cableá el estudio',topic:'Equipos de estudio',sub:'Micrófonos, consola, XLR, TRS, RCA y phantom',run:lvEstudio};
 const L8={id:'pro',n:7,name:'Taller de protoboard',topic:'Práctica',sub:'Armá circuitos reales eligiendo las piezas',run:lvProto};
-const L7={id:'exa',n:8,name:'Examen al aire',topic:'Repaso',sub:'Diez preguntas al azar de todo',run:lvExam};
+const L7={id:'exa',n:8,name:'Examen al aire',topic:'Repaso',sub:'Repaso libre o modo guardia contra reloj',run:lvExam};
 const LV=[L1,L2,L3,L4,L5,L6,L8,L7];
 const RANKS=[[0,'Pasante'],[6,'Operador en formación'],[12,'Operador de radio'],[19,'Operador jefe'],[24,'Técnico de planta']];
 
@@ -1116,7 +1232,7 @@ function hub(){
  const pk=$('#pk');if(pk)pk.remove();
  const tot=LV.reduce((a,l)=>a+(S.stars[l.id]||0),0),max=LV.length*3,rk=RANKS.filter(x=>tot>=x[0]).pop()[1];
  app.innerHTML=`<header class="top band"><div class="wrap"><div class="hd"><div><h1>Operador al aire</h1><p>Electricidad, electrónica y conexión de equipos, practicado como un juego. Cada canal de la consola es un nivel: subí los faders a fondo para ganarte el puesto.</p></div><div class="onair ${tot===max?'lit':''}">AL AIRE</div></div>
- <div class="rank"><b>${rk}</b><div class="meter" role="img" aria-label="Progreso ${tot} de ${max}"><i style="width:${tot/max*100}%"></i></div><span>${tot} de ${max} estrellas</span></div></div></header>
+ <div class="rank"><b>${rk}</b><div class="meter" role="img" aria-label="Progreso ${tot} de ${max}"><i style="width:${tot/max*100}%"></i></div><span>${tot} de ${max} estrellas</span><button type="button" class="btn alt" id="rst" style="margin-left:auto;min-height:36px;padding:4px 12px;font-size:15px;border-color:#4a535e;color:#d6dadf">Reiniciar progreso</button></div></div></header>
  <section class="desk"><div class="strips">${LV.map(l=>{const s=S.stars[l.id]||0;return `<button class="strip" data-l="${l.id}"><div class="chn"><span>CH ${l.n}</span><span>${l.topic}</span></div><div class="knobs"><b></b><b></b><b></b></div><h3>${l.name}</h3><small>${l.sub}</small><div class="leds">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="fader"><span style="bottom:${4+s/3*64}px"></span></div><div class="play">${s?'Repetir':'Jugar'}</div></button>`}).join('')}</div></section>
  <section class="band"><div class="wrap"><h2 style="font-size:34px;margin-bottom:14px">Machete rápido</h2><div class="cheat">
  <div class="card"><h3>Ley de Ohm</h3><p><span class="hl">V = I × R</span>. Despejando: I = V ÷ R y R = V ÷ I.</p><p>Potencia: P = V × I, en watts.</p></div>
@@ -1125,6 +1241,11 @@ function hub(){
  <div class="card"><h3>Conectores</h3><ul><li>XLR: micrófonos y salidas pro, balanceado.</li><li>TRS 6,3: línea balanceada o auriculares estéreo.</li><li>TS 6,3: mono, no balanceado.</li><li>RCA y miniplug: hogareños, no balanceados.</li></ul></div>
  </div><p class="note" style="margin-top:16px">Contenido armado a partir del material de Introducción a la Electrónica (térmicas y disyuntores) y los videos del curso sobre la bobina, el transistor y la electricidad de la torre al parlante. La parte de estudio sigue la práctica habitual de una radio. Tu progreso queda guardado en este navegador.</p></div></section>`;
  $$('.strip').forEach(b=>b.onclick=()=>LV.find(l=>l.id===b.dataset.l).run());
+ $('#rst').onclick=()=>{
+  if(confirm('¿Querés borrar todas las estrellas y empezar desde cero?')){
+   S={stars:{}};save();fxClick();hub();
+  }
+ };
  scrollTo(0,0);
 }
 hub();
